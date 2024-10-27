@@ -170,8 +170,8 @@ percent increase in size. The case requires 4 screws. I used \#4-24 x
 
 ## Directory Guide
 
-The above listing shows the important directories for this project. The
-list below describes each section.
+The listing shows the important directories for this project. Below
+describes each section.
 
 1.  **docs** Contains all documentation related to this project.
     
