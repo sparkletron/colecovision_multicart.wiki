@@ -1,4 +1,4 @@
-![image](src/img/sparkletron.png)
+![image](src/img/SPARKLETRON.png)
 
 # Usage
 
