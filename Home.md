@@ -192,7 +192,7 @@ describes each section.
       - **pic\_coleco\_addr\_sel** pic16 source code and build system,
         uses xc8 compiler. Any version over 2.X should work fine.
     
-      - **firmware** Colecovision development kit that uses SDCC. The
+      - **RODAC** Colecovision development kit that uses SDCC. The
         multicart app will generate the project and build rom file.
 
 4.  **models** Contains all STL models for cartridge case.
@@ -270,14 +270,15 @@ port and check it again in 1000ns. Still not perfect, but better than
 the C generated code. The resulting code is below.
 
 ``` [xc8]Assembler
-bcf STATUS, 5
-    bcf STATUS, 6
-    test:
-    movf  PORTA,w
-    addlw 0xF0
-    btfsc STATUS,0
-    goto test
-    movwf 0x20
+
+  bcf STATUS, 5
+  bcf STATUS, 6
+  test:
+  movf  PORTA,w
+  addlw 0xF0
+  btfsc STATUS,0
+  goto test
+  movwf 0x20
 ```
 
 The bcf STATUS clears the bank select bits to 0 before the loop that
@@ -326,7 +327,8 @@ simple menu. Highlighting is done by writing a inverted character set to
 the pattern table of the TMS RAM. An example of this code is below.
 
 ``` objectivec
-/* invert ascii chars */
+
+    /* invert ascii chars */
     for(int inv_index = 0; inv_index < sizeof(c_tms99XX_ascii); inv_index++)
     {
       /**** write data to port from array of data at index ****/
@@ -398,8 +400,9 @@ Last is the reason for the reading E001 + index four times. This is dues
 to the PIC is explained in [2.0.2](#Excuses). Example of the code below.
 
 ``` objectivec
-buffer = *(bank_switch + index);
-    buffer = *(bank_switch + index);
-    buffer = *(bank_switch + index);
-    buffer = *(bank_switch + index);
+
+  buffer = *(bank_switch + index);
+  buffer = *(bank_switch + index);
+  buffer = *(bank_switch + index);
+  buffer = *(bank_switch + index);
 ```
