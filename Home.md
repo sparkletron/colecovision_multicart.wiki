@@ -74,7 +74,7 @@ and STL files).
     
     3.  Wait
 
-  - **Build the ROM, and PIC software**
+  - **Build the ROM, and PIC Firmware**
     
     1.  Install sdcc v4.0.0 or greater.
     
